@@ -1,0 +1,48 @@
+# Build directories
+/build/
+/CMakeFiles/
+/cmake_install.cmake
+/CMakeCache.txt
+/Makefile
+/TargetDirectories.txt
+/progress.marks
+
+# Object and binary files
+*.o
+*.obj
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+
+# Editor and OS metadata
+*.log
+*.swp
+*~
+.DS_Store
+
+# IDEs
+.vscode/
+.idea/
+
+# Node
+node_modules/
+
+# Coverage, temp, env
+coverage/
+dist/
+.env
+
+# CMake generated files
+compile_commands.json
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+
+# Misc
+tags
+*.tgz
+
+# Keep this repository-specific ignore list here
+# Add any other local build artifacts below
