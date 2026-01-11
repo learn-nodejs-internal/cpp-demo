@@ -1,25 +1,31 @@
-# v8_demo (using libnode-dev)
+# 项目说明
+nodejs内部机制实示例demo
 
-This project shows a minimal example that uses V8 (via headers from `libnode-dev`) to run a small JavaScript snippet from C++.
 
-Prerequisites
-- A system with `libnode-dev` installed (provides Node and V8 headers/libs).
-- CMake >= 3.10 and a C++17 compiler.
+快速安装（在libnode-dev 18.19.1 运行成功）
 
-Build
+```bash
+sudo apt-get update
+sudo apt-get install -y build-essential curl pkg-config libnode-dev
+
+```
+
+编译与运行
 
 ```bash
 mkdir -p build && cd build
 cmake ..
-cmake --build . -- -j
+cmake --build . -- -j$(nproc)
 ```
 
-Run
+运行生成的可执行文件（在 `build/`）：
 
 ```bash
-./v8_demo
+./embed_node   # 使用c++ 调用nodejs api执行js
+./simple_node  # 简化版本的nodejs
+./uv_demo      # libuv 事件循环示例
+./v8_demo      # c++ 直接使用 V8 API 的示例
 ```
 
-Notes
-- The project uses pkg-config to find `node` includes/libs. If your distro provides `node.pc` via `libnode-dev`, CMake should pick it up.
-- If linking fails, you may need to adjust `CMakeLists.txt` to point to the correct include/library paths or install additional development packages (e.g. `libv8-dev`).
+说明：四个 demo 的功能如上，具体实现请查看 `src/*.cpp`。
+
