@@ -32,5 +32,5 @@ target_link_libraries(simple_node PRIVATE ${Node_LIBRARIES} ${LIBUV_LIBRARIES})
 
 add_executable(embed_node src/embed_node.cpp)
 
-target_include_directories(embed_node PRIVATE ${Node_INCLUDE_DIRS})
-target_link_libraries(embed_node PRIVATE ${Node_LIBRARIES})
+target_include_directories(embed_node PRIVATE ${Node_INCLUDE_DIRS}  ${LIBUV_INCLUDE_DIRS})
+target_link_libraries(embed_node PRIVATE ${Node_LIBRARIES} ${LIBUV_LIBRARIES})
